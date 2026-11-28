@@ -81,9 +81,60 @@ Formula color follows the theme through the `MdMathTextColor` resource (a `Color
 </ResourceDictionary.ThemeDictionaries>
 ```
 
+## Compatibility layer
+
+CSharpMath is a pure-.NET typesetter that covers the LaTeX math core, but it
+does not implement KaTeX's macro system, several environments, colors or the
+decorative commands. Since **12.1.3.9** this package ships a compatibility
+layer that rewrites those constructs before typesetting:
+
+| Capability | How it is handled |
+|---|---|
+| `\newcommand`, `\def`, `\renewcommand`, `\providecommand`, `\gdef` | expanded (arguments `#1` substituted), the definition itself is removed from the source |
+| `align`, `align*`, `aligned`, `alignedat` | rewritten to `array`, with the column count derived from the number of `&` separators |
+| `gathered`, `gather*` | rewritten to `gather` |
+| `equation`, `equation*` | unwrapped (the formula is kept, the environment is dropped) |
+| `smallmatrix`, `rcases`, `dcases`, `darray`, `subarray` | rewritten to `matrix` / `cases` / `array` |
+| `\dfrac`, `\tfrac`, `\cfrac` | `\frac` |
+| `\dbinom`, `\tbinom` | `\binom` |
+| `\textcolor{color}{text}` | `\color{color}text` |
+| `\boxed`, `\fbox` | the box border is dropped, the content is kept |
+| `\overbrace{a}^{n}`, `\overset{a}{b}`, `\stackrel{a}{b}` | `a^{n}`, `b^{a}` |
+| `\xrightarrow{a}` | `\rightarrow^{a}` |
+| `\big`, `\bigl`, ... | the sizing command is removed, the delimiter itself is kept |
+| `\verb|...|`, `\url{...}`, `\href{...}{...}` | rendered as text |
+| unknown commands | in lenient mode (default) the command name is dropped and its argument content is kept, so a single unknown command cannot break a whole formula |
+
+Toggle it if you prefer strict behaviour:
+
+```csharp
+KaTeXPreprocessor.Lenient = false;      // unknown commands are passed through and reported
+KaTeXPreprocessor.ExpandMacros = false; // do not expand \newcommand / \def
+```
+
+### Chinese text inside formulas
+
+The embedded Latin Modern Math has no CJK glyphs, so Chinese inside `\text{}`
+needs an extra font. The package looks for a system CJK font when a formula
+contains non-Latin characters:
+
+- Windows: `simhei.ttf`, `Deng.ttf`, `Dengb.ttf`, `simkai.ttf`, `STZHONGS.TTF`
+- Linux: `wqy-zenhei.ttf`, `wqy-microhei.ttf`
+- macOS: `Arial Unicode.ttf`
+
+Fonts in the `.ttc` collection format (Microsoft YaHei, Noto CJK, PingFang)
+are **not** supported by the underlying font parser - convert them to `.ttf`
+first, then register the result yourself:
+
+```csharp
+KaTeXFonts.AddSupplementalFont(@"C:\path\to\chinese-font.ttf");
+```
+
+Fonts are read from disk only; nothing is redistributed with the package.
+
 ## Limitations
 
-- CSharpMath implements the LaTeX **math** subset, not the whole KaTeX engine: matrices, fractions, roots, integrals, sums, limits, accents and Greek letters work; `\begin{align}`, `\textcolor`, custom macros and arbitrary CSS do not.
+- CSharpMath implements the LaTeX **math** subset, not the whole KaTeX engine. The compatibility layer above covers the common gaps (`align`, macros, colors, decorative commands), but KaTeX's HTML-oriented features - `\htmlClass`, `\htmlId`, arbitrary CSS - have no equivalent here.
 - Output is native vector text, so spacing may differ slightly from KaTeX's HTML/CSS output.
 - If you need pixel-identical KaTeX output (full macro support, colors, `\htmlClass`), a WebView-based renderer is the usual alternative — deliberately **not** used here.
 

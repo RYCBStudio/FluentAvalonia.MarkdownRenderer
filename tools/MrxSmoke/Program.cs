@@ -47,6 +47,7 @@ internal static class Program
             CheckLinkAccentResolved();
             CheckLocalization();
             CheckKaTeX();
+            CheckKaTeXCompatibility();
             CheckEmoji();
             CheckFamrExtensions();
             CheckMermaid();
@@ -417,6 +418,124 @@ internal static class Program
 
         Assert(spans.Any(s => s.FontWeight == FontWeight.Bold), $"{label}: **粗体**未回退");
         Assert(spans.Any(s => s.FontStyle == FontStyle.Italic), $"{label}: *斜体*未回退");
+    }
+
+
+    /// <summary>
+    ///     KaTeX 兼容层：CSharpMath 原生不支持的命令（align 环境、宏定义、颜色、装饰命令等）
+    ///     应被改写为可渲染形式，且未知命令要降级而不是让整条公式失败。
+    /// </summary>
+    private static void CheckKaTeXCompatibility()
+    {
+        var cases = new[]
+        {
+            // 环境
+            @"\begin{align} a &= b \ c &= d \end{align}",
+            @"\begin{align*} a &= b \end{align*}",
+            @"\begin{gather*} a \ b \end{gather*}",
+            @"\begin{gathered} a \ b \end{gathered}",
+            @"\begin{equation} a = b \end{equation}",
+            @"\begin{smallmatrix} a \end{smallmatrix}",
+            @"\begin{subarray}{c} a \end{subarray}",
+            @"\begin{alignedat}{2} a &:= b \end{alignedat}",
+            @"\begin{rcases} a \end{rcases}",
+            @"\begin{dcases} a \end{dcases}",
+            @"\begin{darray}{c} a \end{darray}",
+            // 分式与组合
+            @"\dfrac{a}{b}", @"\tfrac{a}{b}", @"\cfrac{a}{b}",
+            @"\dbinom{n}{k}", @"\tbinom{n}{k}", @"\genfrac{(}{)}{0pt}{}{a}{b}",
+            // 字体与文本
+            @"\mathscr{F}", @"\boldsymbol{a}", @"\Bbb{R}", @"\mathds{1}",
+            @"\textbf{abc}", @"\textit{abc}", @"\texttt{abc}", @"\textrm{abc}",
+            @"\mbox{abc}", @"\textnormal{abc}", @"\emph{abc}", @"\operatorname*{argmin}",
+            // 定界符
+            @"\big( a \big)", @"\Big[ a \Big]", @"\bigl\{ a \bigr\}", @"\Biggl| a \Biggr|",
+            @"\lvert x \rvert", @"\lVert x \rVert", @"\lmoustache", @"\rmoustache",
+            // 结构与装饰
+            @"\boxed{x}", @"\fbox{x}", @"\cancel{x}", @"\overbrace{a}^{n}",
+            @"\underbracket{a}_{n}", @"\overset{a}{b}", @"\underset{a}{b}",
+            @"\stackrel{a}{b}", @"\xrightarrow{a}", @"\xleftarrow{b}",
+            @"\overrightarrow{AB}", @"\overleftrightarrow{AB}", @"\substack{a \ b}",
+            // 颜色
+            @"\textcolor{red}{x}", @"\textcolor{#ff0000}{x}", @"\fcolorbox{black}{yellow}{x}",
+            @"\definecolor{c}{RGB}{1,2,3}",
+            // 宏
+            @"\newcommand{\R}{\mathbb{R}}", @"\def\R{\mathbb{R}}",
+            @"\renewcommand{\R}{\mathbb{R}}", @"\providecommand{\Q}{\mathbb{Q}}",
+            @"\gdef\N{\mathbb{N}}",
+            // 运算符与杂项
+            @"\pmod{n}", @"\bmod", @"\coloneqq", @"\coloneq", @"\eqqcolon",
+            @"\digamma", @"\circledS", @"\idotsint", @"\not=", @"\prime",
+            @"\dotsc", @"\dotsi", @"\yen", @"\blackstar", @"\mathring",
+            // 文本 / 链接 / 图形
+            @"\url{https://a.b}", @"\href{https://a.b}{x}", @"\verb|code|",
+            @"\LaTeX", @"\KaTeX", @"\ce{H2O}", @"\mathchoice{a}{b}{c}{d}",
+            @"\rule{1em}{1pt}", @"\includegraphics{a.png}", @"\ensuremath{x}",
+            // 间距与占位
+            @"a \hspace{1em} b", @"a \hfill b", @"a \phantom{b}", @"a \vphantom{b}",
+            @"a \mathstrut b", @"a \smash{b}", @"\raisebox{1em}{a}", @"\llap{a}",
+            @"\left(\vcenter{a}\right)"
+        };
+
+        var failures = new List<string>();
+        foreach (var tex in cases)
+        {
+            string processed;
+            try
+            {
+                processed = KaTeXPreprocessor.Process(tex);
+            }
+            catch (Exception ex)
+            {
+                failures.Add($"{tex} :: THROW {ex.GetType().Name}");
+                continue;
+            }
+
+            var view = new MathView { LaTeX = processed, FontSize = 16 };
+            var window = new Window { Width = 900, Height = 400, Content = view };
+            try
+            {
+                window.Show();
+                Pump(60);
+                var error = view.ErrorMessage;
+                if (!string.IsNullOrEmpty(error))
+                {
+                    failures.Add($"{tex} -> {processed} :: {error.Split('\n')[0]}");
+                }
+            }
+            finally
+            {
+                window.Close();
+            }
+        }
+
+        Assert(failures.Count == 0, $"兼容层改写后全部可渲染（{cases.Length} 条）",
+            failures.Count == 0 ? "-" : string.Join(" ;; ", failures.Take(3)));
+
+        // 宏展开：定义被移除，使用点被替换为宏体
+        Assert(KaTeXPreprocessor.Process(@"\newcommand{\R}{\mathbb{R}} \R").Contains(@"\mathbb{R}"),
+            @"宏展开：\newcommand 定义与使用");
+        Assert(KaTeXPreprocessor.Process(@"\newcommand{\norm}[1]{\left\| #1 \right\|} \norm{x}")
+            .Contains(@"\left\| x \right\|"), "宏展开：带参宏与 #1 代入");
+        Assert(KaTeXPreprocessor.Process(@"\def\R{\mathbb{R}} \R").Contains(@"\mathbb{R}"),
+            @"宏展开：\def");
+
+        // 环境改写
+        Assert(KaTeXPreprocessor.Process(@"\begin{align} a \end{align}").Contains(@"\begin{array}"),
+            "环境改写：align → array");
+
+        // 未知命令降级：保留内容而不是让整条公式失败
+        var lenient = KaTeXPreprocessor.Process(@"\unknownCommand{keep}");
+        Assert(lenient.Contains("keep"), "未知命令降级：保留参数内容", lenient);
+
+        // 严格模式下未知命令仍会失败（由排版引擎报错）
+        KaTeXPreprocessor.Lenient = false;
+        var strict = KaTeXPreprocessor.Process(@"\unknownCommand{keep}");
+        KaTeXPreprocessor.Lenient = true;
+        Assert(strict.Contains(@"\unknownCommand"), "严格模式保留原样", strict);
+
+        // 中文字体补充 API
+        Assert(!KaTeXFonts.AddSupplementalFont("does-not-exist.ttf"), "字体 API：路径不存在时返回 false");
     }
 
     private static void Pump(int totalMs = 300)

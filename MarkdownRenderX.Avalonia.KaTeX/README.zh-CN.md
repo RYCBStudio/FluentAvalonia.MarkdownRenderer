@@ -81,9 +81,57 @@ KaTeXExtension.Instance.DisplayMargin = 10;   // 块级公式上下间距
 </ResourceDictionary.ThemeDictionaries>
 ```
 
+## 兼容层
+
+CSharpMath 是纯 .NET 的排版引擎，覆盖了 LaTeX 数学子集的核心，但并不实现
+KaTeX 的宏系统、若干环境、颜色与装饰性命令。自 **12.1.3.9** 起，本包内置
+一层兼容处理，在公式交给排版引擎之前先把这些写法改写掉：
+
+| 能力 | 处理方式 |
+|---|---|
+| `\newcommand`、`\def`、`\renewcommand`、`\providecommand`、`\gdef` | 展开宏（`#1` 参数代入），定义本身从源码中移除 |
+| `align`、`align*`、`aligned`、`alignedat` | 改写为 `array`，列数按内容里 `&` 的数量动态推导 |
+| `gathered`、`gather*` | 改写为 `gather` |
+| `equation`、`equation*` | 去掉环境包裹，保留公式内容 |
+| `smallmatrix`、`rcases`、`dcases`、`darray`、`subarray` | 分别改写为 `matrix` / `cases` / `array` |
+| `\dfrac`、`\tfrac`、`\cfrac` | `\frac` |
+| `\dbinom`、`\tbinom` | `\binom` |
+| `\textcolor{color}{text}` | `\color{color}text` |
+| `\boxed`、`\fbox` | 丢弃边框，保留内容 |
+| `\overbrace{a}^{n}`、`\overset{a}{b}`、`\stackrel{a}{b}` | `a^{n}`、`b^{a}` |
+| `\xrightarrow{a}` | `\rightarrow^{a}` |
+| `\big`、`\bigl` 等 | 去掉尺寸命令，保留定界符本身 |
+| `\verb|...|`、`\url{...}`、`\href{...}{...}` | 按文本渲染 |
+| 未知命令 | 宽容模式（默认）下丢弃命令名、保留参数内容，一个未知命令不会毁掉整条公式 |
+
+需要严格行为时可以关闭：
+
+```csharp
+KaTeXPreprocessor.Lenient = false;      // 未知命令原样透传，由排版引擎报错
+KaTeXPreprocessor.ExpandMacros = false; // 不展开 \newcommand / \def
+```
+
+### 公式里的中文
+
+内置的 Latin Modern Math 不含 CJK 字形，`\text{}` 里的中文需要额外字体。
+公式中出现非拉丁字符时，本包会自动在系统中探测中文字体：
+
+- Windows：`simhei.ttf`、`Deng.ttf`、`Dengb.ttf`、`simkai.ttf`、`STZHONGS.TTF`
+- Linux：`wqy-zenhei.ttf`、`wqy-microhei.ttf`
+- macOS：`Arial Unicode.ttf`
+
+`.ttc` 字体集合格式（微软雅黑、Noto CJK、PingFang）**不被**底层字体解析器支持——
+请先转换成 `.ttf` 再自行注册：
+
+```csharp
+KaTeXFonts.AddSupplementalFont(@"C:\path\to\chinese-font.ttf");
+```
+
+字体只在本机读取，不会随包分发。
+
 ## 限制
 
-- CSharpMath 实现的是 LaTeX 的**数学子集**，不是完整 KaTeX 引擎：矩阵、分数、根号、积分、求和、极限、重音符号、希腊字母均支持；`\begin{align}`、`\textcolor`、自定义宏、任意 CSS 不支持。
+- CSharpMath 实现的是 LaTeX 的**数学子集**，不是完整 KaTeX 引擎。上面的兼容层已补上常用缺口（`align`、宏、颜色、装饰命令），但 KaTeX 面向 HTML 的特性——`\htmlClass`、`\htmlId`、任意 CSS——在这里没有对应实现。
 - 输出是原生矢量文本，字距与 KaTeX 的 HTML/CSS 渲染可能略有差异。
 - 若需要与 KaTeX 像素级一致（完整宏、颜色、`\htmlClass`），通常得上 WebView 方案——本包有意**不采用**。
 

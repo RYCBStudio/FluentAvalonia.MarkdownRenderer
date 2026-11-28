@@ -50,9 +50,12 @@ public sealed class KaTeXNodeRenderer : IMarkdownNodeRenderer
 
     private Control CreateDisplay(string latex)
     {
+        var processed = KaTeXPreprocessor.Process(latex);
+        KaTeXFonts.EnsureCjkSupplemental(processed);
+
         var view = new MathView
         {
-            LaTeX = latex,
+            LaTeX = processed,
             FontSize = DisplayFontSize,
             HorizontalAlignment = HorizontalAlignment.Center,
             Margin = new Thickness(0, DisplayMargin, 0, DisplayMargin)
@@ -64,9 +67,12 @@ public sealed class KaTeXNodeRenderer : IMarkdownNodeRenderer
 
     private Control CreateInline(string latex)
     {
+        var processed = KaTeXPreprocessor.Process(latex);
+        KaTeXFonts.EnsureCjkSupplemental(processed);
+
         var view = new MathView
         {
-            LaTeX = latex,
+            LaTeX = processed,
             FontSize = InlineFontSize,
             VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(2, 0, 2, 0)
