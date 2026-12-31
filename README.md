@@ -20,6 +20,20 @@ Since 12.1.3.6, `FluentAvalonia.MarkdownRender` is a **companion package built o
 
 Versions are four-part: **the first three parts match the Avalonia version targeted, the last part is the component revision** (e.g. `12.1.3.3` targets Avalonia 12.1.3).
 
+### WPF port
+
+The same components are also available as native WPF libraries (`net10.0-windows`, no Avalonia dependency, same layout and behaviour):
+
+| Project | Purpose |
+|---|---|
+| `MarkdownRenderX.Wpf` | Core control: `MarkdownRender` (RichTextBox-backed text, AvalonEdit + TextMateSharp code blocks, GFM tables, alerts) |
+| `MarkdownRenderX.Wpf.KaTeX` | Native math via CSharpMath.Rendering on a self-drawn WPF canvas (no WebView) |
+| `MarkdownRenderX.Wpf.Emoji` | `:beer:` shortcodes -> Unicode emoji |
+| `MarkdownRenderX.Wpf.Mermaid` | `mermaid` fences -> bitmap (Mermaider + Svg.Skia) |
+| `MarkdownRenderX.Wpf.Demo` | Showcase app; publish self-contained for a runnable package |
+
+Theme resources load automatically on first use; `MdTheme.Mode` switches light/dark and `MarkdownClass.ChangeTheme(...)` switches the colour themes. See [MarkdownRenderX.Wpf/README.md](MarkdownRenderX.Wpf/README.md).
+
 ## Repository layout
 
 ```
@@ -28,6 +42,11 @@ MarkdownRenderX.Avalonia/         Dependency-free variant (in-house alerts, own 
 MarkdownRenderX.Avalonia.KaTeX/   Math extension: Markdig math nodes -> CSharpMath layout (embedded font)
 MarkdownRenderX.Avalonia.Emoji/   Emoji extension: gemoji/GitMoji shortcodes -> Unicode (embedded 41 KB map)
 MarkdownRenderX.Avalonia.Mermaid/ Mermaid extension: fenced diagrams -> Mermaider SVG -> Svg.Skia
+MarkdownRenderX.Wpf/               WPF core control (same layout/behaviour, no Avalonia)
+MarkdownRenderX.Wpf.KaTeX/         WPF math extension: CSharpMath.Rendering on a self-drawn canvas
+MarkdownRenderX.Wpf.Emoji/         WPF emoji extension
+MarkdownRenderX.Wpf.Mermaid/       WPF Mermaid extension: Mermaider + Svg.Skia bitmap
+MarkdownRenderX.Wpf.Demo/          WPF showcase app (self-contained publishable package)
 assets/                           Package icon sources (SVG)
 Directory.Packages.props          Central package management (CPM), shared by all projects
 .github/workflows/publish.yml     Release pipeline (tag push publishes all five packages)

@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <UseWPF>true</UseWPF>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+        <Version>12.1.3.9</Version>
+        <AssemblyVersion>12.1.3.9</AssemblyVersion>
+        <FileVersion>12.1.3.9</FileVersion>
+
+        <PackageId>MarkdownRenderX.Wpf.KaTeX</PackageId>
+        <Authors>RYCBStudio</Authors>
+        <Company>RYCBStudio</Company>
+        <Product>MarkdownRenderX.Wpf.KaTeX</Product>
+        <Title>KaTeX Math for MarkdownRenderX.WPF</Title>
+        <Description>Native math rendering for MarkdownRenderX.Wpf: inline $...$ and display $$...$$ formulas are typeset by CSharpMath - no WebView, no browser, no JavaScript. A built-in compatibility layer expands LaTeX macros, rewrites align environments and maps unsupported commands, so the syntax stays close to KaTeX.</Description>
+        <PackageProjectUrl>https://github.com/RYCBStudio/FluentAvalonia.MarkdownRenderer</PackageProjectUrl>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <RepositoryUrl>https://github.com/RYCBStudio/FluentAvalonia.MarkdownRenderer</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <PackageTags>WPF;Markdown;KaTeX;LaTeX;Math;Formula;MarkdownRenderX;Markdig</PackageTags>
+        <PackageReleaseNotes>Math extension for MarkdownRenderX.Wpf. Renders $...$ and $$...$$ formulas with CSharpMath through a WPF-native canvas (no WebView), with the LaTeX compatibility layer from the Avalonia package: macro expansion, align environments, command mapping and embedded Latin Modern Math.</PackageReleaseNotes>
+        <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+        <Copyright>Copyright (c) 2026 RYCBStudio</Copyright>
+
+        <PackageIcon>icon.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <DebugType>portable</DebugType>
+        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="icon.png" Pack="true" PackagePath="\" Visible="false" />
+        <None Include="README.md" Pack="true" PackagePath="\" Visible="false" />
+        <None Include="readme.txt" Pack="true" PackagePath="\" Visible="false" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Fonts/LatinModernMath.otf"
+                          LogicalName="MarkdownRenderX.Wpf.KaTeX.Fonts.LatinModernMath.otf" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MarkdownRenderX.Wpf/MarkdownRenderX.Wpf.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="CSharpMath.Rendering" />
+    </ItemGroup>
+
+</Project>

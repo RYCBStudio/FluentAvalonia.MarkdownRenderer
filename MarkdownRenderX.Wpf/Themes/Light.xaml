@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 浅色主题调色板（对应 Avalonia 版 Default.axaml 的 Light ThemeDictionary） -->
+    <SolidColorBrush x:Key="Grey9" Color="#1c1f23" />
+    <SolidColorBrush x:Key="Grey8" Color="#2E3238" />
+    <SolidColorBrush x:Key="Grey7" Color="#41464C" />
+    <SolidColorBrush x:Key="Grey6" Color="#555B60" />
+    <SolidColorBrush x:Key="Grey5" Color="#6B7075" />
+    <SolidColorBrush x:Key="Grey4" Color="#888D92" />
+    <SolidColorBrush x:Key="Grey3" Color="#A7ABB0" />
+    <SolidColorBrush x:Key="Grey2" Color="#C6CaCd" />
+    <SolidColorBrush x:Key="Grey1" Color="#e6e8ea" />
+    <SolidColorBrush x:Key="Grey0" Color="#f9f9f9" />
+
+    <SolidColorBrush x:Key="Blue9" Color="#EFF8FF" />
+    <SolidColorBrush x:Key="Blue8" Color="#D4ECFF" />
+    <SolidColorBrush x:Key="Blue7" Color="#A9D7FF" />
+    <SolidColorBrush x:Key="Blue6" Color="#7FC1FF" />
+    <SolidColorBrush x:Key="Blue5" Color="#54A9FF" />
+    <SolidColorBrush x:Key="Blue4" Color="#2990FF" />
+    <SolidColorBrush x:Key="Blue3" Color="#1D75DB" />
+    <SolidColorBrush x:Key="Blue2" Color="#135CB8" />
+    <SolidColorBrush x:Key="Blue1" Color="#0A4694" />
+    <SolidColorBrush x:Key="Blue0" Color="#053170" />
+
+    <SolidColorBrush x:Key="MdAccentTextFillColorPrimaryBrush" Color="#0F6CBD" />
+    <SolidColorBrush x:Key="MdAccentTextFillColorTertiaryBrush" Color="#0F6CBD" Opacity="0.8" />
+    <SolidColorBrush x:Key="Code" Color="#F0F0F0" />
+
+    <SolidColorBrush x:Key="MdAlertBodyBrush" Color="#1C1F23" />
+    <SolidColorBrush x:Key="MdAlertTipAccentBrush" Color="#0F7B0F" />
+    <SolidColorBrush x:Key="MdAlertTipBackgroundBrush" Color="#F1FAF1" />
+    <SolidColorBrush x:Key="MdAlertNoteAccentBrush" Color="#0F6CBD" />
+    <SolidColorBrush x:Key="MdAlertNoteBackgroundBrush" Color="#F1F6FC" />
+    <SolidColorBrush x:Key="MdAlertWarningAccentBrush" Color="#9D5D00" />
+    <SolidColorBrush x:Key="MdAlertWarningBackgroundBrush" Color="#FDF5EC" />
+    <SolidColorBrush x:Key="MdAlertImportantAccentBrush" Color="#8250DF" />
+    <SolidColorBrush x:Key="MdAlertImportantBackgroundBrush" Color="#F7F3FD" />
+    <SolidColorBrush x:Key="MdAlertCautionAccentBrush" Color="#C42B1C" />
+    <SolidColorBrush x:Key="MdAlertCautionBackgroundBrush" Color="#FDF3F2" />
+    <SolidColorBrush x:Key="MdMathTextColor" Color="#1C1F23" />
+</ResourceDictionary>

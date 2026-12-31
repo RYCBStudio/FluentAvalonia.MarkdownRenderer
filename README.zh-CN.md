@@ -20,6 +20,20 @@
 
 版本号四段式：**前三位对齐所适配的 Avalonia 版本，末位为组件自身修订号**（如 `12.1.3.2` = 适配 Avalonia 12.1.3）。
 
+### WPF 移植版
+
+同一套组件同时提供原生 WPF 版本（`net10.0-windows`，不依赖 Avalonia，布局与行为保持一致）：
+
+| 工程 | 用途 |
+|---|---|
+| `MarkdownRenderX.Wpf` | 核心控件 `MarkdownRender`（RichTextBox 承载正文、AvalonEdit + TextMateSharp 代码块、GFM 表格、警告块） |
+| `MarkdownRenderX.Wpf.KaTeX` | CSharpMath.Rendering 在自绘 WPF 画布上原生排版公式（不用 WebView） |
+| `MarkdownRenderX.Wpf.Emoji` | `:beer:` 等短码 → Unicode emoji |
+| `MarkdownRenderX.Wpf.Mermaid` | `mermaid` 围栏 → 位图（Mermaider + Svg.Skia） |
+| `MarkdownRenderX.Wpf.Demo` | 演示程序；自包含发布即可得到可直接运行的程序包 |
+
+主题资源首次使用时自动加载；`MdTheme.Mode` 切换明暗，`MarkdownClass.ChangeTheme(...)` 切换配色主题。详见 [MarkdownRenderX.Wpf/README.zh-CN.md](MarkdownRenderX.Wpf/README.zh-CN.md)。
+
 ## 仓库结构
 
 ```
@@ -28,6 +42,11 @@ MarkdownRenderX.Avalonia/         无 FluentAvalonia 依赖版（自绘 Alert、
 MarkdownRenderX.Avalonia.KaTeX/   数学公式扩展（Markdig 数学节点 → CSharpMath 排版，内置字体）
 MarkdownRenderX.Avalonia.Emoji/   emoji 扩展（gemoji / GitMoji 短码 → Unicode，内置 41KB 短码表）
 MarkdownRenderX.Avalonia.Mermaid/ Mermaid 扩展（围栏图表 → Mermaider SVG → Svg.Skia）
+MarkdownRenderX.Wpf/               WPF 核心控件（布局/行为一致，不依赖 Avalonia）
+MarkdownRenderX.Wpf.KaTeX/         WPF 数学扩展（CSharpMath.Rendering 自绘画布）
+MarkdownRenderX.Wpf.Emoji/         WPF emoji 扩展
+MarkdownRenderX.Wpf.Mermaid/       WPF Mermaid 扩展（Mermaider + Svg.Skia 位图）
+MarkdownRenderX.Wpf.Demo/          WPF 演示程序（自包含发布包）
 assets/                           包图标源文件（SVG）
 Directory.Packages.props          中央包版本管理（CPM）
 .github/workflows/publish.yml     发布流水线（打 tag 自动发全部五个包）
