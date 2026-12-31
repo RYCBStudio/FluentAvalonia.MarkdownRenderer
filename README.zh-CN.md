@@ -26,10 +26,10 @@
 
 | 工程 | 用途 |
 |---|---|
-| `MarkdownRenderX.Wpf` | 核心控件 `MarkdownRender`（RichTextBox 承载正文、AvalonEdit + TextMateSharp 代码块、GFM 表格、警告块） |
-| `MarkdownRenderX.Wpf.KaTeX` | CSharpMath.Rendering 在自绘 WPF 画布上原生排版公式（不用 WebView） |
-| `MarkdownRenderX.Wpf.Emoji` | `:beer:` 等短码 → Unicode emoji |
-| `MarkdownRenderX.Wpf.Mermaid` | `mermaid` 围栏 → 位图（Mermaider + Svg.Skia） |
+| [`MarkdownRenderX.Wpf`](https://www.nuget.org/packages/MarkdownRenderX.Wpf) | 核心控件 `MarkdownRender`（RichTextBox 承载正文、AvalonEdit + TextMateSharp 代码块、GFM 表格、警告块） |
+| [`MarkdownRenderX.Wpf.KaTeX`](https://www.nuget.org/packages/MarkdownRenderX.Wpf.KaTeX) | CSharpMath.Rendering 在自绘 WPF 画布上原生排版公式（不用 WebView） |
+| [`MarkdownRenderX.Wpf.Emoji`](https://www.nuget.org/packages/MarkdownRenderX.Wpf.Emoji) | `:beer:` 等短码 → Unicode emoji |
+| [`MarkdownRenderX.Wpf.Mermaid`](https://www.nuget.org/packages/MarkdownRenderX.Wpf.Mermaid) | `mermaid` 围栏 → 位图（Mermaider + Svg.Skia） |
 | `MarkdownRenderX.Wpf.Demo` | 演示程序；自包含发布即可得到可直接运行的程序包 |
 
 主题资源首次使用时自动加载；`MdTheme.Mode` 切换明暗，`MarkdownClass.ChangeTheme(...)` 切换配色主题。详见 [MarkdownRenderX.Wpf/README.zh-CN.md](MarkdownRenderX.Wpf/README.zh-CN.md)。

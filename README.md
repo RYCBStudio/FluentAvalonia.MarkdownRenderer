@@ -26,10 +26,10 @@ The same components are also available as native WPF libraries (`net10.0-windows
 
 | Project | Purpose |
 |---|---|
-| `MarkdownRenderX.Wpf` | Core control: `MarkdownRender` (RichTextBox-backed text, AvalonEdit + TextMateSharp code blocks, GFM tables, alerts) |
-| `MarkdownRenderX.Wpf.KaTeX` | Native math via CSharpMath.Rendering on a self-drawn WPF canvas (no WebView) |
-| `MarkdownRenderX.Wpf.Emoji` | `:beer:` shortcodes -> Unicode emoji |
-| `MarkdownRenderX.Wpf.Mermaid` | `mermaid` fences -> bitmap (Mermaider + Svg.Skia) |
+| [`MarkdownRenderX.Wpf`](https://www.nuget.org/packages/MarkdownRenderX.Wpf) | Core control: `MarkdownRender` (RichTextBox-backed text, AvalonEdit + TextMateSharp code blocks, GFM tables, alerts) |
+| [`MarkdownRenderX.Wpf.KaTeX`](https://www.nuget.org/packages/MarkdownRenderX.Wpf.KaTeX) | Native math via CSharpMath.Rendering on a self-drawn WPF canvas (no WebView) |
+| [`MarkdownRenderX.Wpf.Emoji`](https://www.nuget.org/packages/MarkdownRenderX.Wpf.Emoji) | `:beer:` shortcodes -> Unicode emoji |
+| [`MarkdownRenderX.Wpf.Mermaid`](https://www.nuget.org/packages/MarkdownRenderX.Wpf.Mermaid) | `mermaid` fences -> bitmap (Mermaider + Svg.Skia) |
 | `MarkdownRenderX.Wpf.Demo` | Showcase app; publish self-contained for a runnable package |
 
 Theme resources load automatically on first use; `MdTheme.Mode` switches light/dark and `MarkdownClass.ChangeTheme(...)` switches the colour themes. See [MarkdownRenderX.Wpf/README.md](MarkdownRenderX.Wpf/README.md).
