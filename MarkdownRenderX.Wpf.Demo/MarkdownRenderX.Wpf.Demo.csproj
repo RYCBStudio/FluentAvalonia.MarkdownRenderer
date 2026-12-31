@@ -9,7 +9,7 @@
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
         <RootNamespace>MarkdownRenderX.Wpf.Demo</RootNamespace>
         <AssemblyName>MarkdownRenderX.Wpf.Demo</AssemblyName>
-        <Version>12.1.3.9</Version>
+        <Version>12.1.3.10</Version>
     </PropertyGroup>
 
     <ItemGroup>

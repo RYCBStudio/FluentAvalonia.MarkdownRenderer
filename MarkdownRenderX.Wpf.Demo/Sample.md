@@ -32,7 +32,7 @@ public static int Add(int a, int b)
 ```json
 {
   "name": "MarkdownRenderX.Wpf",
-  "version": "12.1.3.9",
+  "version": "12.1.3.10",
   "extensions": ["KaTeX", "Emoji", "Mermaid"]
 }
 ```
